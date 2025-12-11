@@ -1,0 +1,72 @@
+<Window x:Class="hpiconex.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Extracting"
+        Width="560" Height="120"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F0F0F0">
+    
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Destination folder path -->
+        <TextBlock x:Name="PathLabel" 
+                   Grid.Row="0"
+                   FontFamily="Segoe UI" 
+                   FontSize="12"
+                   Foreground="#1E1E1E"
+                   TextTrimming="CharacterEllipsis"
+                   Margin="0,0,0,4"/>
+
+        <!-- Current file being extracted -->
+        <TextBlock x:Name="FileLabel" 
+                   Grid.Row="1"
+                   FontFamily="Segoe UI" 
+                   FontSize="12"
+                   Foreground="#505050"
+                   TextTrimming="CharacterEllipsis"
+                   Margin="0,0,0,8"/>
+
+        <!-- Custom green progress bar -->
+        <Border Grid.Row="2" 
+                BorderBrush="#B4B4B4" 
+                BorderThickness="1" 
+                Height="22">
+            <Grid>
+                <!-- Background (empty portion) -->
+                <Rectangle Fill="#EBEBEB"/>
+                
+                <!-- Progress fill with gradient -->
+                <Rectangle x:Name="ProgressFill" 
+                           HorizontalAlignment="Left" 
+                           Width="0">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#146414" Offset="0"/>
+                            <GradientStop Color="#32A032" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+                
+                <!-- Glossy highlight overlay on top half -->
+                <Rectangle x:Name="ProgressHighlight" 
+                           HorizontalAlignment="Left" 
+                           VerticalAlignment="Top"
+                           Height="10"
+                           Width="0">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#3CFFFFFF" Offset="0"/>
+                            <GradientStop Color="#0AFFFFFF" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

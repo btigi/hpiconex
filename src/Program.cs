@@ -13,10 +13,26 @@ static class Program
         {
             MessageBox.Show(
                 "Usage: Drag and drop an HPI file onto the application, or use from the context menu.\n\n" +
-                "Supported formats: .hpi, .ccx, .gp3, .ufo",
+                "Supported formats: .hpi, .ccx, .gp3, .ufo\n\n" +
+                "Commands:\n" +
+                "  --register     Add 'Extract' to the context menu for supported files\n" +
+                "  --unregister   Remove 'Extract' from the context menu",
                 "hpiconex",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
+            return;
+        }
+
+        // Handle registration commands
+        var command = args[0].ToLowerInvariant();
+        if (command == "--register")
+        {
+            ShellRegistration.Register();
+            return;
+        }
+        if (command == "--unregister")
+        {
+            ShellRegistration.Unregister();
             return;
         }
 

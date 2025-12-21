@@ -1,7 +1,7 @@
 ﻿hpiconex
 =========
 
-hpiconex is Windows application to extract files from CCX, GP3, HPI and UFO files from the 1997 RTS Total Annhilation, developed by Cavedog.
+hpiconex is Windows application to extract files from CCX, GP3, HPI and UFO files from the 1997 RTS Total Annhilation and the 1999 RTS Total Annhilation: Kingdoms, both developed by Cavedog.
 
 ## Usage
 
